@@ -1,0 +1,29 @@
+Signal Monograph — Smoke-Test Demo Credits
+==========================================
+
+Style & Original Choreography
+- Signal Monograph (signal-monograph): original editorial motion-graphics system
+  distilled from structural design grammar (dual polarity, single accent, vector type,
+  -14 LUFS mastering). Zero reference footage, images, audio samples, or logos copied.
+
+Typography (SIL Open Font License 1.1)
+- Inter (variable) — Rasmus Andersson / Google Fonts
+- Instrument Serif (Regular, Italic) — Instrument / Google Fonts
+- Barlow Condensed (SemiBold, Bold, ExtraBold) — Jeremy Tribby / Google Fonts
+- JetBrains Mono (variable) — JetBrains / Google Fonts
+Installed from https://github.com/google/fonts (ofl/) into:
+  /home/antigravity/.local/share/fonts/signal-monograph/
+
+Voiceover
+- Synthesized via Microsoft Edge neural TTS (`edge-tts`, voice: `en-US-AndrewNeural`).
+
+Music Bed & Foley Sound Effects
+- 100% originally synthesized in Python (`demo/audio.py`, numpy + scipy):
+  117 BPM muted felt-pluck editorial pulse bed + procedural paper slide, UI ticks,
+  highlighter swoosh, sub-drop transition hit, and sign-off chime.
+- Mastered to -14.0 LUFS / <= -1.0 dBTP / 48 kHz stereo AAC via 2-pass FFmpeg loudnorm.
+
+Rendering Engine
+- Headless Chromium via Playwright Core (`$LIB/node_modules/playwright-core`,
+  Lemo-Opuscar MIT License — Copyright (c) Lemo-Opuscar contributors).
+- Encoded with static FFmpeg (GPL v3, libx264 + AAC).

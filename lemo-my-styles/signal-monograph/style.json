@@ -1,0 +1,25 @@
+{
+  "slug": "signal-monograph",
+  "version": "2.0.0",
+  "en": "Signal Monograph",
+  "cn": "信号专论",
+  "based_on": "halftone-dossier",
+  "borrows": [
+    "swiss-motion",
+    "visual-investigation"
+  ],
+  "library_version": "439b98a",
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "pillars": [
+    "real-stock-media-first",
+    "nano-banana-zero-text-plates",
+    "mandatory-bgm-and-layered-sfx",
+    "high-energy-motion-graphics"
+  ],
+  "media_script": "/home/antigravity/.agents/skills/signal-monograph/scripts/fetch_stock.py",
+  "audio_script": "/home/antigravity/.agents/skills/signal-monograph/scripts/build_audio_assets.py",
+  "audio_assets": "/home/antigravity/.local/share/signal-monograph/audio",
+  "line": "Hybrid real-stock + zero-text Nano Banana plates + layered BGM/SFX + high-energy motion graphics on warm parchment and matte obsidian with one signal-amber accent, vector typography, and -14 LUFS hook-led pacing.",
+  "line_cn": "真实免费素材与无文字 Nano Banana 画面混合、强制分层 BGM/SFX、高能动态图形，搭配暖调羊皮纸与哑光黑曜石双极画面、单一信号琥珀强调色、矢量排版与 -14 LUFS 钩子节奏。"
+}

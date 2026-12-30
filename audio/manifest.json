@@ -1,0 +1,687 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at": "2026-12-30T13:58:54Z",
+  "generator_script": "/home/antigravity/.agents/skills/signal-monograph/scripts/build_audio_assets.py",
+  "deterministic_seed": 20260417,
+  "format": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "codec": "pcm_s24le",
+    "container": "wav"
+  },
+  "mastering_targets": {
+    "integrated_lufs": -14.0,
+    "true_peak_ceiling_post_aac_dbtp": -1.0,
+    "loudnorm_pass2_tp_dbtp": -1.5,
+    "lra_target_lu": 7.0,
+    "bgm_under_vo_db": [
+      -22.0,
+      -18.0
+    ]
+  },
+  "counts": {
+    "bgm": 3,
+    "sfx_synthesized": 18,
+    "sfx_real_cc0_pd": 2,
+    "total": 23
+  },
+  "verified": true,
+  "bgm": [
+    {
+      "id": "parchment_pulse_117bpm",
+      "path": "bgm/parchment_pulse_117bpm.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20260518,
+      "sub_mode": "parchment",
+      "bpm": 117.0,
+      "bars": 16,
+      "key": "D minor / F major (Dm9-Bbmaj7-Fmaj9-C6/9)",
+      "loopable": true,
+      "description": "Warm editorial Rhodes + muted kalimba/marimba 8th ostinato + rounded sub-bass + brushed percussion.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 32.8205,
+        "size_bytes": 9452354,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -18.13,
+        "lufs": -16.8,
+        "loop_edge_diff": 0.00319,
+        "non_silent": true,
+        "sha256": "00287c09cd8ceb8517605c4771c5f21d37f470f52702e45b43810454aa74edd8"
+      }
+    },
+    {
+      "id": "dispatch_tension_124bpm",
+      "path": "bgm/dispatch_tension_124bpm.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20260619,
+      "sub_mode": "dispatch",
+      "bpm": 124.0,
+      "bars": 16,
+      "key": "C minor (Cm-Abmaj7-Fm9-G7sus4)",
+      "loopable": true,
+      "description": "Urgent 124 BPM investigative pulse: 16th muted bass, clockwork ticks, dark analog pad, punchy dry percussion.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 30.9677,
+        "size_bytes": 8918756,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -18.09,
+        "lufs": -17.6,
+        "loop_edge_diff": 0.0008,
+        "non_silent": true,
+        "sha256": "63a7eb466e8a17ac26f4bda29af4ae05d19957072350dc88b8d53eeec0c8bc9c"
+      }
+    },
+    {
+      "id": "dossier_noir_92bpm",
+      "path": "bgm/dossier_noir_92bpm.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20260720,
+      "sub_mode": "dossier",
+      "bpm": 92.0,
+      "bars": 12,
+      "key": "E minor noir (Em9-Cmaj7-Am9-B7b9)",
+      "loopable": true,
+      "description": "92 BPM forensic noir atmosphere: felt piano, bowed dark pad, double-bass swell, vinyl crackle, tape drift, vibraphone motif.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 31.3044,
+        "size_bytes": 9015698,
+        "peak_dbfs": -3.0,
+        "rms_dbfs": -16.11,
+        "lufs": -14.4,
+        "loop_edge_diff": 0.00102,
+        "non_silent": true,
+        "sha256": "fd11fb43a11600d0e549741d2e974d80f3140b3ac928693036e541e5252832ca"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "id": "whoosh_fast",
+      "path": "sfx/whoosh_fast.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261417,
+      "tags": [
+        "whoosh",
+        "transition",
+        "fast"
+      ],
+      "description": "Tight L-to-R editorial transition swoosh with subtle sub air.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.34,
+        "size_bytes": 97964,
+        "peak_dbfs": -1.5,
+        "rms_dbfs": -15.98,
+        "lufs": null,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "eeb05b2d2922625633304ade53ade0a895d2d769c9b87519638f827c173a9dc8"
+      }
+    },
+    {
+      "id": "whoosh_soft",
+      "path": "sfx/whoosh_soft.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261454,
+      "tags": [
+        "whoosh",
+        "slide",
+        "soft"
+      ],
+      "description": "Silky low-mid R-to-L slide swoosh for cards and gentle transitions.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.68,
+        "size_bytes": 195884,
+        "peak_dbfs": -1.8,
+        "rms_dbfs": -17.15,
+        "lufs": -12.8,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "231812e4228fa8cd383c9e2242560e5e0dbf316ac5891f283151c1d4dae69c55"
+      }
+    },
+    {
+      "id": "whip_pan",
+      "path": "sfx/whip_pan.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261491,
+      "tags": [
+        "whip",
+        "pan",
+        "camera",
+        "cut"
+      ],
+      "description": "High-energy camera whip-pan with Doppler air sweep and tight transient.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.25,
+        "size_bytes": 72044,
+        "peak_dbfs": -1.2,
+        "rms_dbfs": -19.61,
+        "lufs": null,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "b28ab3657145aa63413c8de333b7d3760ba7cb761ed7a92351ba83ea6aa6e968"
+      }
+    },
+    {
+      "id": "paper_flip",
+      "path": "sfx/paper_flip.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261528,
+      "tags": [
+        "paper",
+        "flip",
+        "page",
+        "dossier"
+      ],
+      "description": "Multi-stage tactile archival page turn: lift, curl crackle, soft settle.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.4,
+        "size_bytes": 115244,
+        "peak_dbfs": -1.5,
+        "rms_dbfs": -20.53,
+        "lufs": -15.8,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "bfc623cb875e5a6fc69fbc5390ba6dc7e1c3fb962f58a34f594a8ded33ed069f"
+      }
+    },
+    {
+      "id": "paper_slide",
+      "path": "sfx/paper_slide.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261565,
+      "tags": [
+        "paper",
+        "slide",
+        "polaroid",
+        "card"
+      ],
+      "description": "Cardstock or Polaroid gliding across a matte desk with gentle stop tap.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.46,
+        "size_bytes": 132524,
+        "peak_dbfs": -1.8,
+        "rms_dbfs": -18.33,
+        "lufs": -13.1,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "39552e309ea4e74f39afb9a316a41065a7c7283c365ed6531ae513b124edba9e"
+      }
+    },
+    {
+      "id": "marker_wipe",
+      "path": "sfx/marker_wipe.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261602,
+      "tags": [
+        "marker",
+        "highlight",
+        "amber",
+        "pen"
+      ],
+      "description": "Crisp felt-tip highlighter wipe across toothy parchment paper.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.42,
+        "size_bytes": 121004,
+        "peak_dbfs": -1.8,
+        "rms_dbfs": -16.32,
+        "lufs": -10.3,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "22da6200d69dce9643f032ed429dab0862326b9dbbefb90d6b9c289a51dcf699"
+      }
+    },
+    {
+      "id": "camera_shutter",
+      "path": "sfx/camera_shutter.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261639,
+      "tags": [
+        "shutter",
+        "camera",
+        "strobe",
+        "photo"
+      ],
+      "description": "Synthesized mechanical SLR shutter click + mirror return clack.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.19,
+        "size_bytes": 54764,
+        "peak_dbfs": -1.5,
+        "rms_dbfs": -24.44,
+        "lufs": null,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "724131f58a06e88845d5a501fd71d99ec2bbf6e0e8c864aa57e142d44ca0c09d"
+      }
+    },
+    {
+      "id": "stamp_slam",
+      "path": "sfx/stamp_slam.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261676,
+      "tags": [
+        "stamp",
+        "slam",
+        "impact",
+        "redact"
+      ],
+      "description": "Heavy rubber stamp slam with pitch-dropping body thump and wood desk bounce.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.34,
+        "size_bytes": 97964,
+        "peak_dbfs": -1.2,
+        "rms_dbfs": -11.58,
+        "lufs": null,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "7b0bf0e0e651719ada01fb3348bbfa317fa56a87888e86142ed9d07355ccd653"
+      }
+    },
+    {
+      "id": "sub_drop",
+      "path": "sfx/sub_drop.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261713,
+      "tags": [
+        "sub",
+        "drop",
+        "bass",
+        "stat",
+        "kpi"
+      ],
+      "description": "Clean cinematic sub-bass drop (118 -> 34 Hz) with audible 2nd-harmonic warmth.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 1.38,
+        "size_bytes": 397484,
+        "peak_dbfs": -1.2,
+        "rms_dbfs": -9.71,
+        "lufs": -11.6,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "f8ab326136b2c34d854617f9bba6802c7ea06978ce941642bce85b2df3686e60"
+      }
+    },
+    {
+      "id": "impact_boom",
+      "path": "sfx/impact_boom.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261750,
+      "tags": [
+        "impact",
+        "boom",
+        "hit",
+        "reveal"
+      ],
+      "description": "Full-weight title/reveal boom with crisp mid punch and dark room tail.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 1.85,
+        "size_bytes": 532844,
+        "peak_dbfs": -1.2,
+        "rms_dbfs": -13.77,
+        "lufs": -15.5,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "2567bbf7b42d2296eef04a28cad788fe95591189e72540a28702de6c8b924a57"
+      }
+    },
+    {
+      "id": "riser_2s",
+      "path": "sfx/riser_2s.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261787,
+      "tags": [
+        "riser",
+        "build",
+        "tension",
+        "2s"
+      ],
+      "description": "Tight 2.0 s rising tension sweep cutting sharply at apex for silence drops.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 2.0,
+        "size_bytes": 576044,
+        "peak_dbfs": -1.5,
+        "rms_dbfs": -17.79,
+        "lufs": -14.0,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "83ce451ff785d58c6b02e802b53a98a0e9034d9aa1b353f8761f68f3c41e4b34"
+      }
+    },
+    {
+      "id": "riser_4s",
+      "path": "sfx/riser_4s.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261824,
+      "tags": [
+        "riser",
+        "build",
+        "climax",
+        "4s"
+      ],
+      "description": "Dramatic 4.0 s stereo act-climax build with sub swell and accelerating pulse.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 4.0,
+        "size_bytes": 1152044,
+        "peak_dbfs": -1.5,
+        "rms_dbfs": -18.68,
+        "lufs": -14.4,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "0268206ca3cf38bf13ed11beec255ef05a8722c6afd0456d923fdc2cd60f0db2"
+      }
+    },
+    {
+      "id": "glitch_short",
+      "path": "sfx/glitch_short.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261861,
+      "tags": [
+        "glitch",
+        "crt",
+        "vhs",
+        "static"
+      ],
+      "description": "Controlled CRT/VHS digital glitch burst with stereo slice gating.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.23,
+        "size_bytes": 66284,
+        "peak_dbfs": -2.0,
+        "rms_dbfs": -15.14,
+        "lufs": null,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "4f2c502105fe653c535a19269cae43edcfee2aee7905a5c661fb7b60e7283d7f"
+      }
+    },
+    {
+      "id": "typewriter_tick",
+      "path": "sfx/typewriter_tick.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261898,
+      "tags": [
+        "typewriter",
+        "keystroke",
+        "tick",
+        "text"
+      ],
+      "description": "Crisp mechanical typewriter key strike and platen thock.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.11,
+        "size_bytes": 31724,
+        "peak_dbfs": -1.8,
+        "rms_dbfs": -25.63,
+        "lufs": null,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "84a60a1e245553e070a3c078688a65f023ba2787abe4ebdfb11b20b073da8ae2"
+      }
+    },
+    {
+      "id": "data_tick",
+      "path": "sfx/data_tick.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261935,
+      "tags": [
+        "tick",
+        "data",
+        "counter",
+        "click",
+        "ui"
+      ],
+      "description": "Dry precision relay/counter tick for ticking stats and terminal lines.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.075,
+        "size_bytes": 21644,
+        "peak_dbfs": -2.2,
+        "rms_dbfs": -22.9,
+        "lufs": null,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "b86b7f8b369149927b959cdb530715ab72f1b98cbf51e06690620062267968c2"
+      }
+    },
+    {
+      "id": "ui_pop",
+      "path": "sfx/ui_pop.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20261972,
+      "tags": [
+        "pop",
+        "ui",
+        "badge",
+        "callout"
+      ],
+      "description": "Clean tactile editorial badge/callout pop without cartoon chirp.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.15,
+        "size_bytes": 43244,
+        "peak_dbfs": -2.0,
+        "rms_dbfs": -12.78,
+        "lufs": null,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "5502ff2298eae29b53594b702abd6522c7d88bfc4df8508cbaaaa69f22ac2bce"
+      }
+    },
+    {
+      "id": "radar_ping",
+      "path": "sfx/radar_ping.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20262009,
+      "tags": [
+        "radar",
+        "ping",
+        "map",
+        "lock",
+        "sonar"
+      ],
+      "description": "Forensic map/coordinate lock sonar ping with subtle stereo echo decay.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 1.15,
+        "size_bytes": 331244,
+        "peak_dbfs": -2.0,
+        "rms_dbfs": -13.53,
+        "lufs": -10.7,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "7d8f5a82ccc8abd257ffdb0c4808da7236116b901ab6a85e05134ed9fbbd6dad"
+      }
+    },
+    {
+      "id": "film_gate",
+      "path": "sfx/film_gate.wav",
+      "provenance": "synthesized_procedural",
+      "license": "CC0-1.0 / Self-generated via build_audio_assets.py",
+      "seed": 20262046,
+      "tags": [
+        "film",
+        "gate",
+        "projector",
+        "archival"
+      ],
+      "description": "Archival 16mm/35mm film gate advance clack with subtle leader hiss.",
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 0.29,
+        "size_bytes": 83564,
+        "peak_dbfs": -1.5,
+        "rms_dbfs": -20.5,
+        "lufs": null,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "e017a87de2885ea13ac69042e255c314defb54b62e1cf30bf266f13c0bf1e0c1"
+      }
+    },
+    {
+      "id": "cc0_holga_shutter",
+      "path": "sfx/cc0_holga_shutter.wav",
+      "provenance": "cc0_wikimedia_real_recording",
+      "source_title": "File:Holga shuttersound.ogg",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Holga_shuttersound.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Holga_shuttersound.ogg",
+      "source_sha256": "6095acfee7535037f24864cfba87a9369fea04667b0d2dc21f52d0a14d834d08",
+      "author": "nl:User:Doitashimashite (Wikimedia Commons)",
+      "license": "Public Domain (explicit creator dedication, 2006-09-19)",
+      "description": "Real mechanical shutter sound of a Holga 120S medium-format film camera.",
+      "tags": [
+        "shutter",
+        "camera",
+        "analog",
+        "holga",
+        "real-recording",
+        "public-domain"
+      ],
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 1.74,
+        "size_bytes": 501170,
+        "peak_dbfs": -1.5,
+        "rms_dbfs": -33.52,
+        "lufs": -24.3,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "b913cee97d6da0a7b8a4bd62dedba88ece82bb7eb786d4df9444f916e3c67942"
+      }
+    },
+    {
+      "id": "cc0_slr_burst",
+      "path": "sfx/cc0_slr_burst.wav",
+      "provenance": "cc0_wikimedia_real_recording",
+      "source_title": "File:Ausl\u00f6seger\u00e4usch SLR Serienaufnahme mit AF Sch\u00e4rfepriorit\u00e4t.ogg",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Ausl%C3%B6seger%C3%A4usch_SLR_Serienaufnahme_mit_AF_Sch%C3%A4rfepriorit%C3%A4t.ogg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Ausl%C3%B6seger%C3%A4usch_SLR_Serienaufnahme_mit_AF_Sch%C3%A4rfepriorit%C3%A4t.ogg",
+      "source_sha256": "e436d41f21cb2b853ae9d04445a6e3442bdb98061bacfc11470917485c56219e",
+      "author": "User:Smial (Wikimedia Commons)",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "description": "Real DSLR continuous-burst shutter sequence trimmed to a tight archival strobe burst.",
+      "tags": [
+        "shutter",
+        "burst",
+        "strobe",
+        "dispatch",
+        "real-recording",
+        "cc0"
+      ],
+      "stats": {
+        "codec": "pcm_s24le",
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_depth": 24,
+        "duration_s": 1.7548,
+        "size_bytes": 505424,
+        "peak_dbfs": -1.5,
+        "rms_dbfs": -28.03,
+        "lufs": -22.4,
+        "loop_edge_diff": 0.0,
+        "non_silent": true,
+        "sha256": "9a2255c27069deeb53b377b67ba148bde52f3b592d8ba9878f4fd3118e5aa18b"
+      }
+    }
+  ]
+}

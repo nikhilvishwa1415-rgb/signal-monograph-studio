@@ -1,0 +1,1453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>Signal Monograph — Smoke-Test Demo</title>
+<style>
+  @font-face {
+    font-family: "Inter";
+    src: url("/fonts/Inter-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Inter";
+    src: url("/fonts/Inter-Italic-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Instrument Serif";
+    src: url("/fonts/InstrumentSerif-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Instrument Serif";
+    src: url("/fonts/InstrumentSerif-Italic.ttf") format("truetype");
+    font-weight: 400;
+    font-style: italic;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("/fonts/JetBrainsMono-Variable.ttf") format("truetype");
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: block;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #1E1F24;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+
+  /* ── Beat 1: Parchment Light Mode ─────────────────────────────── */
+  #scene-parchment {
+    background:
+      radial-gradient(ellipse 1300px 900px at 18% 12%, #F1E9DB 0%, rgba(231,222,207,0) 68%),
+      radial-gradient(ellipse 1000px 800px at 88% 92%, #D8CCB7 0%, rgba(231,222,207,0) 72%),
+      #E7DECF;
+    z-index: 1;
+  }
+
+  .drafting-grid-light {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(27, 26, 29, 0.052) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(27, 26, 29, 0.052) 1px, transparent 1px),
+      linear-gradient(to right, rgba(27, 26, 29, 0.088) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(27, 26, 29, 0.088) 1px, transparent 1px);
+    background-size: 48px 48px, 48px 48px, 192px 192px, 192px 192px;
+    background-position: -1px -1px;
+  }
+
+  /* Soft diagonal window-blind gobo shadow shafts */
+  .gobo-layer {
+    position: absolute;
+    inset: -240px;
+    pointer-events: none;
+    transform: rotate(-23deg);
+    filter: blur(22px);
+    opacity: 0.44;
+  }
+  .gobo-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg,
+      rgba(66, 52, 38, 0.02) 0%,
+      rgba(66, 52, 38, 0.16) 28%,
+      rgba(66, 52, 38, 0.14) 72%,
+      rgba(66, 52, 38, 0.02) 100%);
+  }
+
+  .vignette-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 108% 108% at 50% 48%,
+      rgba(27,26,29,0) 56%,
+      rgba(44,36,28,0.14) 100%);
+  }
+
+  .watermark-01 {
+    position: absolute;
+    left: 58px;
+    bottom: -78px;
+    font-family: "Instrument Serif", serif;
+    font-size: 560px;
+    line-height: 0.85;
+    color: rgba(27, 26, 29, 0.072);
+    letter-spacing: -0.04em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .running-header {
+    position: absolute;
+    top: 52px;
+    left: 108px;
+    right: 108px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .running-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-sq {
+    width: 9px;
+    height: 9px;
+    background: #1B1A1D;
+    display: inline-block;
+  }
+  .header-dot-amber {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #DF702A;
+    display: inline-block;
+    box-shadow: 0 0 10px rgba(223, 112, 42, 0.55);
+  }
+  .header-rule-light {
+    position: absolute;
+    top: 88px;
+    left: 108px;
+    right: 108px;
+    height: 1px;
+    background: rgba(27, 26, 29, 0.16);
+  }
+  .header-rule-dark {
+    position: absolute;
+    top: 88px;
+    left: 108px;
+    right: 108px;
+    height: 1px;
+    background: rgba(240, 235, 227, 0.12);
+  }
+
+  .parchment-hero {
+    position: absolute;
+    left: 108px;
+    top: 252px;
+    width: 890px;
+  }
+  .mode-chip-amber {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 14px;
+    background: #DF702A;
+    color: #1B1A1D;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    border-radius: 3px;
+    margin-bottom: 34px;
+  }
+  .mode-chip-amber .chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #1B1A1D;
+  }
+
+  .headline-l1 {
+    font-family: "Inter", sans-serif;
+    font-size: 88px;
+    line-height: 1.00;
+    letter-spacing: -0.045em;
+    color: #1B1A1D;
+    font-weight: 450;
+    margin-bottom: 16px;
+  }
+  .headline-l1 strong {
+    font-weight: 720;
+  }
+
+  .headline-l2-wrap {
+    position: relative;
+    display: inline-block;
+    padding: 6px 18px 10px 14px;
+    margin-left: -14px;
+    margin-bottom: 38px;
+  }
+  .highlighter-bar {
+    position: absolute;
+    inset: 4px 0 -5px 0;
+    background: #DF702A;
+    border-radius: 3px;
+    transform-origin: left center;
+    transform: scaleX(0) rotate(-0.35deg);
+    z-index: 0;
+  }
+  .headline-l2 {
+    position: relative;
+    z-index: 1;
+    font-family: "Inter", sans-serif;
+    font-size: 86px;
+    line-height: 1.00;
+    letter-spacing: -0.042em;
+    font-weight: 640;
+    color: #1B1A1D;
+  }
+  .headline-l2 .serif-it {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 108px;
+    letter-spacing: -0.015em;
+    padding-left: 4px;
+  }
+
+  .parchment-sub {
+    font-family: "Inter", sans-serif;
+    font-size: 27px;
+    line-height: 1.38;
+    letter-spacing: -0.015em;
+    color: #53504F;
+    font-weight: 440;
+    max-width: 720px;
+  }
+  .parchment-sub strong {
+    color: #1B1A1D;
+    font-weight: 660;
+  }
+
+  .spec-bar-track {
+    margin-top: 34px;
+    width: 470px;
+    height: 2px;
+    background: rgba(27, 26, 29, 0.14);
+    position: relative;
+  }
+  .spec-bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 100%;
+    background: #1B1A1D;
+    transform-origin: left center;
+  }
+  .spec-meta-row {
+    margin-top: 16px;
+    display: flex;
+    gap: 32px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    color: #53504F;
+    letter-spacing: 0.06em;
+  }
+  .spec-meta-row span b {
+    color: #1B1A1D;
+    font-weight: 700;
+  }
+
+  /* Orthogonal connector SVG overlay */
+  #connector-svg {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  /* Floating editorial specimen card */
+  .editorial-card {
+    position: absolute;
+    left: 1096px;
+    top: 212px;
+    width: 716px;
+    height: 582px;
+    background: #FCFCFB;
+    border: 1px solid rgba(27, 26, 29, 0.09);
+    border-radius: 16px;
+    padding: 28px 30px 26px;
+    box-shadow:
+      0 26px 64px rgba(27, 26, 29, 0.16),
+      0 4px 14px rgba(27, 26, 29, 0.07);
+    z-index: 3;
+    transform-origin: center center;
+  }
+  .card-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.10em;
+    color: #53504F;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(27, 26, 29, 0.09);
+  }
+  .card-plate {
+    position: relative;
+    margin-top: 20px;
+    width: 100%;
+    height: 368px;
+    background: #EFE9DE;
+    border: 1px solid rgba(27, 26, 29, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .card-swatches {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: 14px;
+  }
+  .swatch-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(27, 26, 29, 0.10);
+    background: #F6F3EE;
+  }
+  .swatch-chip {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid rgba(27, 26, 29, 0.12);
+    flex-shrink: 0;
+  }
+  .swatch-info {
+    font-family: "JetBrains Mono", monospace;
+    line-height: 1.25;
+  }
+  .swatch-hex {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1B1A1D;
+  }
+  .swatch-name {
+    font-size: 10.5px;
+    color: #53504F;
+    letter-spacing: 0.07em;
+  }
+  .swatch-pill.accent-swatch {
+    background: #DF702A;
+    border-color: rgba(27, 26, 29, 0.12);
+  }
+  .swatch-pill.accent-swatch .swatch-chip {
+    background: #1B1A1D;
+    border-color: #1B1A1D;
+  }
+  .swatch-pill.accent-swatch .swatch-hex,
+  .swatch-pill.accent-swatch .swatch-name {
+    color: #1B1A1D;
+  }
+
+  /* Matte-black caption pill (Parchment / lower safe zone) */
+  .caption-pill-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 916px;
+    display: flex;
+    justify-content: center;
+    z-index: 6;
+    pointer-events: none;
+  }
+  .caption-pill {
+    background: #1B1A1D;
+    color: #FCFCFB;
+    font-family: "Inter", sans-serif;
+    font-size: 27px;
+    font-weight: 540;
+    letter-spacing: -0.02em;
+    padding: 9px 22px;
+    border-radius: 4px;
+    box-shadow: 0 10px 28px rgba(27, 26, 29, 0.22);
+    white-space: nowrap;
+  }
+
+  /* ── Beat 2: Obsidian Dark Mode ───────────────────────────────── */
+  #scene-obsidian {
+    background:
+      radial-gradient(ellipse 980px 760px at 74% 46%, rgba(223, 112, 42, 0.115) 0%, rgba(30, 31, 36, 0) 68%),
+      radial-gradient(ellipse 1300px 920px at 30% 24%, #252730 0%, rgba(30, 31, 36, 0) 65%),
+      #1E1F24;
+    z-index: 10;
+    clip-path: inset(0 0 0 100%);
+  }
+
+  .drafting-grid-dark {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(240, 235, 227, 0.036) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(240, 235, 227, 0.036) 1px, transparent 1px),
+      linear-gradient(to right, rgba(240, 235, 227, 0.064) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(240, 235, 227, 0.064) 1px, transparent 1px);
+    background-size: 48px 48px, 48px 48px, 192px 192px, 192px 192px;
+  }
+
+  .vignette-dark {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 104% 104% at 50% 48%,
+      rgba(12,13,18,0) 50%,
+      rgba(8,8,12,0.52) 100%);
+  }
+
+  .obsidian-edge-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #DF702A;
+    box-shadow: 0 0 28px rgba(223, 112, 42, 0.72);
+    z-index: 15;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .watermark-02 {
+    position: absolute;
+    right: 76px;
+    bottom: -95px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 800;
+    font-size: 560px;
+    line-height: 0.82;
+    color: rgba(240, 235, 227, 0.038);
+    letter-spacing: -0.02em;
+    pointer-events: none;
+  }
+
+  #obs-telemetry-group {
+    position: absolute;
+    inset: 0;
+  }
+
+  .obs-left {
+    position: absolute;
+    left: 108px;
+    top: 170px;
+    width: 840px;
+  }
+  .mode-chip-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 14px;
+    background: rgba(223, 112, 42, 0.12);
+    border: 1px solid rgba(223, 112, 42, 0.58);
+    color: #DF702A;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    border-radius: 3px;
+    margin-bottom: 28px;
+  }
+
+  .slam-wrap {
+    overflow: hidden;
+    margin-bottom: 26px;
+  }
+  .slam-title {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 800;
+    font-size: 168px;
+    line-height: 0.85;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    color: #F0EBE3;
+    transform-origin: left center;
+  }
+  .slam-title .amber {
+    color: #DF702A;
+  }
+
+  .obs-rule {
+    width: 680px;
+    height: 2px;
+    background: rgba(240, 235, 227, 0.13);
+    position: relative;
+    margin-bottom: 30px;
+  }
+  .obs-rule-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: #DF702A;
+    width: 100%;
+    transform-origin: left center;
+  }
+
+  .telemetry-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 740px;
+  }
+  .telem-card {
+    background: #25262C;
+    border: 1px solid #3D3F47;
+    border-left: 4px solid #DF702A;
+    border-radius: 10px;
+    padding: 18px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+  }
+  .telem-val {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 38px;
+    font-weight: 700;
+    color: #F0EBE3;
+    letter-spacing: -0.02em;
+  }
+  .telem-val .unit-amber {
+    color: #DF702A;
+  }
+  .telem-meta {
+    text-align: right;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    letter-spacing: 0.10em;
+    color: #9A989E;
+    line-height: 1.45;
+  }
+  .telem-meta b {
+    color: #F0EBE3;
+    font-weight: 600;
+    display: block;
+    font-size: 13.5px;
+  }
+
+  /* Right telemetry visualization panel */
+  .telem-panel {
+    position: absolute;
+    left: 1036px;
+    top: 170px;
+    width: 776px;
+    height: 676px;
+    background: rgba(34, 35, 41, 0.94);
+    border: 1px solid #3A3C44;
+    border-radius: 16px;
+    padding: 28px 34px 30px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+  }
+  .panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: #949298;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(240, 235, 227, 0.09);
+  }
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #DF702A;
+    font-weight: 600;
+  }
+
+  /* Dispatch bare floating caption */
+  .caption-bare-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 924px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 12;
+  }
+  .caption-bare {
+    font-family: "Inter", sans-serif;
+    font-size: 30px;
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    color: #ECEEF3;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  }
+
+  /* ── Phase 2B: Minimal Sign-Off ───────────────────────────────── */
+  #obs-signoff {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .signoff-sparkle-box {
+    position: relative;
+    width: 148px;
+    height: 148px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+  .signoff-wordmark {
+    font-family: "Inter", sans-serif;
+    font-size: 82px;
+    font-weight: 640;
+    letter-spacing: -0.045em;
+    line-height: 1.0;
+    color: #F0EBE3;
+    margin-bottom: 26px;
+  }
+  .signoff-wordmark .dot {
+    color: #DF702A;
+  }
+  .signoff-rule {
+    width: 164px;
+    height: 2px;
+    background: #DF702A;
+    margin-bottom: 26px;
+    transform-origin: center;
+  }
+  .signoff-tagline {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: #9A989E;
+    text-transform: uppercase;
+  }
+  .signoff-foot {
+    position: absolute;
+    bottom: 66px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: #6B6A72;
+  }
+
+  /* Film grain overlay canvas (deterministic) */
+  #grain-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+    z-index: 30;
+    mix-blend-mode: overlay;
+    opacity: 0.24;
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <!-- ══════════ BEAT 1: PARCHMENT LIGHT MODE ══════════ -->
+  <section class="scene" id="scene-parchment">
+    <div class="drafting-grid-light"></div>
+
+    <div class="gobo-layer" id="gobo-layer">
+      <div class="gobo-band" style="top: 160px; height: 118px;"></div>
+      <div class="gobo-band" style="top: 410px; height: 136px;"></div>
+      <div class="gobo-band" style="top: 690px; height: 110px;"></div>
+      <div class="gobo-band" style="top: 960px; height: 130px;"></div>
+      <div class="gobo-band" style="top: 1220px; height: 116px;"></div>
+    </div>
+
+    <div class="vignette-light"></div>
+    <div class="watermark-01" id="wm-01">01</div>
+
+    <div class="running-header" style="color: #53504F;">
+      <div class="running-left">
+        <span class="header-sq"></span>
+        <span style="color:#1B1A1D;font-weight:700;font-family:'Inter',sans-serif;letter-spacing:0.10em;">SIGNAL MONOGRAPH</span>
+        <span>· SPEC 01</span>
+      </div>
+      <div>16:9 / 30 FPS / PAR-01</div>
+    </div>
+    <div class="header-rule-light"></div>
+
+    <div class="parchment-hero" id="parchment-hero">
+      <div class="mode-chip-amber" id="mode-chip-1">
+        <span class="chip-dot"></span>
+        PARCHMENT MODE · 5.35:1 AA
+      </div>
+      <h1 class="headline-l1" id="hl-1">
+        every great <strong>explainer</strong>
+      </h1>
+      <div class="headline-l2-wrap" id="hl-2-wrap">
+        <div class="highlighter-bar" id="highlighter-bar"></div>
+        <div class="headline-l2" id="hl-2">
+          starts on <span class="serif-it">paper.</span>
+        </div>
+      </div>
+      <p class="parchment-sub" id="parchment-sub">
+        tactile drafting grid · one signal accent · <strong>vector-only type.</strong>
+      </p>
+      <div class="spec-bar-track">
+        <div class="spec-bar-fill" id="spec-bar-fill"></div>
+      </div>
+      <div class="spec-meta-row" id="spec-meta-row">
+        <span>CANVAS <b>#E7DECF</b></span>
+        <span>INK <b>#1B1A1D</b></span>
+        <span>ACCENT <b>#DF702A</b></span>
+      </div>
+    </div>
+
+    <!-- Animated dashed orthogonal connector line -->
+    <svg id="connector-svg" viewBox="0 0 1920 1080" fill="none">
+      <defs>
+        <mask id="conn-draw-mask">
+          <path
+            id="conn-mask-path"
+            d="M 696 479 L 896 479 L 896 446 L 1094 446"
+            stroke="#FFFFFF"
+            stroke-width="12"
+            stroke-linecap="square"
+            fill="none"
+          />
+        </mask>
+      </defs>
+      <path
+        id="conn-path"
+        d="M 696 479 L 896 479 L 896 446 L 1094 446"
+        stroke="#1B1A1D"
+        stroke-width="2.4"
+        stroke-dasharray="10 7"
+        stroke-linecap="square"
+        fill="none"
+        mask="url(#conn-draw-mask)"
+        opacity="0.88"
+      />
+      <circle id="conn-start" cx="696" cy="479" r="6.5" fill="#1B1A1D" stroke="#DF702A" stroke-width="2.5" />
+      <circle id="conn-end-ring" cx="1094" cy="446" r="10.5" fill="#FCFCFB" stroke="#1B1A1D" stroke-width="2.2" />
+      <circle id="conn-end-dot" cx="1094" cy="446" r="4.5" fill="#DF702A" />
+    </svg>
+
+    <!-- Floating soft-shadowed editorial specimen card -->
+    <div class="editorial-card" id="editorial-card">
+      <div class="card-topbar">
+        <span>FIG. 01 — SIGNAL DISC ANCHOR</span>
+        <span>SHEET 01 / 02</span>
+      </div>
+      <div class="card-plate">
+        <svg viewBox="0 0 656 368" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Ben-Day halftone dot field (step=16px, moire-free) -->
+            <pattern id="halftone-dots" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="8" cy="8" r="2.1" fill="#C4B6A4" opacity="0.58" />
+            </pattern>
+            <linearGradient id="ht-fade" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff" stop-opacity="0.85" />
+              <stop offset="62%" stop-color="#fff" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#fff" stop-opacity="0.0" />
+            </linearGradient>
+            <mask id="ht-mask">
+              <rect x="0" y="0" width="656" height="368" fill="url(#ht-fade)" />
+            </mask>
+          </defs>
+
+          <!-- Halftone accent corner field -->
+          <rect x="0" y="0" width="656" height="368" fill="url(#halftone-dots)" mask="url(#ht-mask)" />
+
+          <!-- Drafting crosshairs inside plate -->
+          <line x1="328" y1="22" x2="328" y2="346" stroke="#1B1A1D" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 6" />
+          <line x1="36" y1="184" x2="620" y2="184" stroke="#1B1A1D" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 6" />
+
+          <!-- Viewfinder corner L-brackets -->
+          <g stroke="#1B1A1D" stroke-width="2.2" fill="none" opacity="0.72">
+            <path d="M 28 52 L 28 28 L 52 28" />
+            <path d="M 604 28 L 628 28 L 628 52" />
+            <path d="M 28 316 L 28 340 L 52 340" />
+            <path d="M 604 340 L 628 340 L 628 316" />
+          </g>
+
+          <!-- Small editorial index stamps -->
+          <text x="48" y="64" font-family="JetBrains Mono, monospace" font-size="12" fill="#53504F" letter-spacing="1.4">GRID · 48PX</text>
+          <text x="514" y="64" font-family="JetBrains Mono, monospace" font-size="12" fill="#53504F" letter-spacing="1.4">RATIO 16:9</text>
+          <text x="48" y="328" font-family="JetBrains Mono, monospace" font-size="12" fill="#53504F" letter-spacing="1.4">DOC.VECTOR.ONLY</text>
+
+          <!-- Signature Signal Disc Anchor -->
+          <g id="card-disc-group" transform="translate(328 184)">
+            <circle cx="0" cy="0" r="108" fill="#DF702A" />
+            <circle cx="0" cy="0" r="126" fill="none" stroke="#1B1A1D" stroke-width="1.4" stroke-dasharray="5 7" opacity="0.45" />
+            <!-- Crisp monochrome aperture / editorial reticle emblem -->
+            <g id="disc-emblem">
+              <circle cx="0" cy="0" r="64" fill="#FCFCFB" fill-opacity="0.96" stroke="#1B1A1D" stroke-width="2.6" />
+              <circle cx="0" cy="0" r="38" fill="#1B1A1D" />
+              <circle cx="0" cy="0" r="15" fill="#DF702A" />
+              <line x1="-82" y1="0" x2="-46" y2="0" stroke="#1B1A1D" stroke-width="2.2" />
+              <line x1="46" y1="0" x2="82" y2="0" stroke="#1B1A1D" stroke-width="2.2" />
+              <line x1="0" y1="-82" x2="0" y2="-46" stroke="#1B1A1D" stroke-width="2.2" />
+              <line x1="0" y1="46" x2="0" y2="82" stroke="#1B1A1D" stroke-width="2.2" />
+              <!-- 4 tiny fiducial squares -->
+              <rect x="-46" y="-46" width="6" height="6" fill="#1B1A1D" />
+              <rect x="40" y="-46" width="6" height="6" fill="#1B1A1D" />
+              <rect x="-46" y="40" width="6" height="6" fill="#1B1A1D" />
+              <rect x="40" y="40" width="6" height="6" fill="#1B1A1D" />
+            </g>
+          </g>
+
+          <!-- Floating mini metric badge inside plate -->
+          <g id="card-badge" transform="translate(470 250)">
+            <rect x="0" y="0" width="142" height="52" rx="6" fill="#1B1A1D" />
+            <text x="16" y="22" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#B6B2AB" letter-spacing="1.0">CONTRAST</text>
+            <text x="16" y="41" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="700" fill="#FCFCFB">5.35:1 AA</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card-swatches" id="card-swatches">
+        <div class="swatch-pill">
+          <div class="swatch-chip" style="background:#E7DECF;"></div>
+          <div class="swatch-info">
+            <div class="swatch-hex">#E7DECF</div>
+            <div class="swatch-name">PARCHMENT</div>
+          </div>
+        </div>
+        <div class="swatch-pill">
+          <div class="swatch-chip" style="background:#1E1F24;"></div>
+          <div class="swatch-info">
+            <div class="swatch-hex">#1E1F24</div>
+            <div class="swatch-name">OBSIDIAN</div>
+          </div>
+        </div>
+        <div class="swatch-pill accent-swatch">
+          <div class="swatch-chip"></div>
+          <div class="swatch-info">
+            <div class="swatch-hex">#DF702A</div>
+            <div class="swatch-name">SIGNAL AMBER</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Matte-black caption pill (safe zone y=85%) -->
+    <div class="caption-pill-wrap">
+      <div class="caption-pill" id="caption-pill">every great</div>
+    </div>
+  </section>
+
+  <!-- ══════════ BEAT 2: OBSIDIAN DARK MODE ══════════ -->
+  <section class="scene" id="scene-obsidian">
+    <div class="drafting-grid-dark"></div>
+    <div class="vignette-dark"></div>
+    <div class="watermark-02">02</div>
+
+    <div class="running-header" style="color: #8E8C93;">
+      <div class="running-left">
+        <span class="header-dot-amber"></span>
+        <span style="color:#F0EBE3;font-weight:700;font-family:'Inter',sans-serif;letter-spacing:0.10em;">SIGNAL MONOGRAPH</span>
+        <span>· SPEC 02</span>
+      </div>
+      <div>OBSIDIAN DESK / 48 KHZ</div>
+    </div>
+    <div class="header-rule-dark"></div>
+
+    <!-- Phase 2A: Impact Slam + Telemetry Grid -->
+    <div id="obs-telemetry-group">
+      <div class="obs-left">
+        <div class="mode-chip-dark" id="mode-chip-2">OBSIDIAN MODE · DISPATCH SPEC</div>
+        <div class="slam-wrap">
+          <h2 class="slam-title" id="slam-title">
+            ONE<br /><span class="amber">SIGNAL.</span>
+          </h2>
+        </div>
+        <div class="obs-rule">
+          <div class="obs-rule-fill" id="obs-rule-fill"></div>
+        </div>
+        <div class="telemetry-stack">
+          <div class="telem-card" id="tc-1">
+            <div class="telem-val"><span id="val-lufs">-24.0</span> <span class="unit-amber">LUFS</span></div>
+            <div class="telem-meta"><b>MASTER CEILING</b>TP ≤ -1.0 dBTP · 48 kHz</div>
+          </div>
+          <div class="telem-card" id="tc-2">
+            <div class="telem-val"><span id="val-clips">00</span> <span class="unit-amber">CLIPS</span></div>
+            <div class="telem-meta"><b>CORPUS DNA</b>12 CREATORS · 28.1 MIN</div>
+          </div>
+          <div class="telem-card" id="tc-3">
+            <div class="telem-val">2.4s <span class="unit-amber">→</span> 0.6s</div>
+            <div class="telem-meta"><b>HOOK PACE</b>BEAT CADENCE CURVE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="telem-panel" id="telem-panel">
+        <div class="panel-top">
+          <span>TELEMETRY · AUDIO + PACING</span>
+          <span class="live-badge"><span class="header-dot-amber" style="width:7px;height:7px;"></span>LOCKED SYNC</span>
+        </div>
+
+        <svg id="telemetry-svg" viewBox="0 0 708 586" width="100%" height="586" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="amber-glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DF702A" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#DF702A" stop-opacity="0.00" />
+            </linearGradient>
+          </defs>
+
+          <!-- Top minimal glowing node ring -->
+          <g transform="translate(354 156)">
+            <circle cx="0" cy="0" r="118" fill="none" stroke="#F0EBE3" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="3 8" />
+            <circle cx="0" cy="0" r="96" fill="none" stroke="#363841" stroke-width="11" />
+            <circle id="ring-arc" cx="0" cy="0" r="96" fill="none" stroke="#DF702A" stroke-width="11" stroke-linecap="butt"
+              transform="rotate(-90)" filter="url(#amber-glow)" />
+            <!-- Fine radial ticks -->
+            <g id="ring-ticks" stroke="#8E8C93" stroke-width="1.5" opacity="0.55"></g>
+            <!-- Orbiting beacon node -->
+            <circle id="ring-node" cx="0" cy="-96" r="8" fill="#FCFCFB" stroke="#DF702A" stroke-width="3.5" filter="url(#amber-glow)" />
+            <!-- Center readout -->
+            <text x="0" y="-12" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#8E8C93" letter-spacing="1.6">AUDIO BUS</text>
+            <text id="ring-val" x="0" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700" fill="#F0EBE3">48 kHz</text>
+            <text x="0" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#DF702A" letter-spacing="1.2">≤ -1.0 dBTP</text>
+          </g>
+
+          <!-- Subtle left/right telemetry side notes flanking the ring -->
+          <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#8E8C93">
+            <text x="16" y="138" letter-spacing="1.2">EASING</text>
+            <text x="16" y="159" fill="#F0EBE3" font-size="13.5" font-weight="600">0.22, 1, 0.36, 1</text>
+            <text x="16" y="182" fill="#8E8C93" font-size="11">SNAP CURVE</text>
+
+            <text x="692" y="138" text-anchor="end" letter-spacing="1.2">BEAT BPM</text>
+            <text x="692" y="159" text-anchor="end" fill="#F0EBE3" font-size="13.5" font-weight="600">117.0 BPM</text>
+            <text x="692" y="182" text-anchor="end" fill="#8E8C93" font-size="11">PULSE BED</text>
+          </g>
+
+          <!-- Divider -->
+          <line x1="16" y1="306" x2="692" y2="306" stroke="#F0EBE3" stroke-opacity="0.09" stroke-width="1" />
+          <text x="16" y="334" font-family="JetBrains Mono, monospace" font-size="12" fill="#8E8C93" letter-spacing="1.3">LOUDNESS &amp; BEAT ENVELOPE</text>
+          <text x="692" y="334" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#DF702A" letter-spacing="1.2">TARGET -14.0 LUFS</text>
+
+          <!-- Target threshold dashed line -->
+          <line x1="16" y1="408" x2="692" y2="408" stroke="#DF702A" stroke-opacity="0.52" stroke-width="1.3" stroke-dasharray="6 6" />
+
+          <!-- Bar chart container -->
+          <g id="chart-bars"></g>
+
+          <!-- Sparkline area & line -->
+          <path id="spark-area" fill="url(#area-grad)" d="" />
+          <path id="spark-line" fill="none" stroke="#DF702A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#amber-glow)" d="" />
+          <circle id="spark-dot" cx="0" cy="0" r="6" fill="#FCFCFB" stroke="#DF702A" stroke-width="3" opacity="0" />
+
+          <!-- Baseline & x-axis ticks -->
+          <line x1="16" y1="538" x2="692" y2="538" stroke="#F0EBE3" stroke-opacity="0.22" stroke-width="1.2" />
+          <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#8E8C93">
+            <text x="16" y="564">00.0s</text>
+            <text x="184" y="564" text-anchor="middle">02.1s</text>
+            <text x="354" y="564" text-anchor="middle">04.2s</text>
+            <text x="524" y="564" text-anchor="middle">06.4s</text>
+            <text x="692" y="564" text-anchor="end">08.6s</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Dispatch bare floating caption -->
+      <div class="caption-bare-wrap">
+        <div class="caption-bare" id="caption-bare">one signal accent</div>
+      </div>
+    </div>
+
+    <!-- Phase 2B: Minimal Brand Sign-Off -->
+    <div id="obs-signoff">
+      <div class="signoff-sparkle-box" id="sparkle-box">
+        <svg viewBox="0 0 148 148" width="148" height="148">
+          <defs>
+            <filter id="sp-glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="8" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <g id="signoff-ring" stroke="#F0EBE3" stroke-opacity="0.22" stroke-width="1.2" fill="none">
+            <circle cx="74" cy="74" r="56" stroke-dasharray="3 8" />
+            <line x1="74" y1="6" x2="74" y2="20" />
+            <line x1="74" y1="128" x2="74" y2="142" />
+            <line x1="6" y1="74" x2="20" y2="74" />
+            <line x1="128" y1="74" x2="142" y2="74" />
+          </g>
+          <!-- 4-point Signal Amber sparkle mark -->
+          <path
+            id="sparkle-star"
+            d="M 74 16 C 77 52, 96 71, 132 74 C 96 77, 77 96, 74 132 C 71 96, 52 77, 16 74 C 52 71, 71 52, 74 16 Z"
+            fill="#DF702A"
+            filter="url(#sp-glow)"
+          />
+        </svg>
+      </div>
+      <div class="signoff-wordmark" id="signoff-wordmark">
+        signal monograph<span class="dot">.</span>
+      </div>
+      <div class="signoff-rule" id="signoff-rule"></div>
+      <div class="signoff-tagline" id="signoff-tagline">
+        PARCHMENT &nbsp;↔&nbsp; OBSIDIAN &nbsp;·&nbsp; #DF702A &nbsp;·&nbsp; -14.0 LUFS
+      </div>
+      <div class="signoff-foot">DUAL-POLARITY EDITORIAL SYSTEM &nbsp;·&nbsp; VECTOR RENDERED</div>
+    </div>
+  </section>
+
+  <!-- Leading edge accent beam for polarity wipe -->
+  <div class="obsidian-edge-line" id="obsidian-edge-line"></div>
+
+  <!-- Deterministic subtle film grain canvas -->
+  <canvas id="grain-canvas" width="480" height="270"></canvas>
+</div>
+
+<script>
+(() => {
+  // ── Timing defaults (overridden by window.__TIMINGS__ if injected) ──
+  const T = window.__TIMINGS__ || { duration_s: 8.6, cut_s: 4.2 };
+  const CUT = T.cut_s || 4.2;
+
+  // ── Deterministic cubic-bezier solver (zero Math.random!) ───────────
+  function cubicBezier(x1, y1, x2, y2) {
+    const cx = 3 * x1;
+    const bx = 3 * (x2 - x1) - cx;
+    const ax = 1 - cx - bx;
+    const cy = 3 * y1;
+    const by = 3 * (y2 - y1) - cy;
+    const ay = 1 - cy - by;
+    function sampleX(t) { return ((ax * t + bx) * t + cx) * t; }
+    function sampleY(t) { return ((ay * t + by) * t + cy) * t; }
+    function derivX(t) { return (3 * ax * t + 2 * bx) * t + cx; }
+    return (x) => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 6; i++) {
+        const dx = sampleX(t) - x;
+        const d = derivX(t);
+        if (Math.abs(d) < 1e-6) break;
+        t -= dx / d;
+      }
+      t = Math.max(0, Math.min(1, t));
+      return sampleY(t);
+    };
+  }
+
+  const easeOut = cubicBezier(0.22, 1, 0.36, 1);  // Signal Monograph primary arrival
+  const easeSnap = cubicBezier(0.7, 0, 0.2, 1);   // Signal Monograph UI / highlighter snap
+
+  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function seg(t, a, b) { return clamp01((t - a) / (b - a)); }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+
+  // ── Seeded film grain generator (low-res upscaled crisp tactile texture) ──
+  const grainCanvas = document.getElementById("grain-canvas");
+  const gctx = grainCanvas.getContext("2d");
+  const gImg = gctx.createImageData(grainCanvas.width, grainCanvas.height);
+
+  function renderGrain(seedIdx) {
+    let s = (seedIdx * 1103515245 + 12345) >>> 0;
+    const data = gImg.data;
+    for (let i = 0; i < data.length; i += 4) {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      const v = (s >>> 24) & 255;
+      data[i] = v;
+      data[i + 1] = v;
+      data[i + 2] = v;
+      data[i + 3] = 28;
+    }
+    gctx.putImageData(gImg, 0, 0);
+  }
+
+  // ── Build static SVG tick marks & telemetry bars/sparkline once ─────
+  const ringTicks = document.getElementById("ring-ticks");
+  for (let i = 0; i < 24; i++) {
+    const ang = (i / 24) * Math.PI * 2;
+    const r0 = i % 6 === 0 ? 111 : 114;
+    const r1 = 123;
+    const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    ln.setAttribute("x1", (Math.cos(ang) * r0).toFixed(2));
+    ln.setAttribute("y1", (Math.sin(ang) * r0).toFixed(2));
+    ln.setAttribute("x2", (Math.cos(ang) * r1).toFixed(2));
+    ln.setAttribute("y2", (Math.sin(ang) * r1).toFixed(2));
+    ringTicks.appendChild(ln);
+  }
+
+  const BAR_COUNT = 22;
+  const BAR_VALS = [
+    0.26, 0.42, 0.36, 0.58, 0.48, 0.72, 0.61, 0.79,
+    0.55, 0.68, 0.86, 0.64, 0.44, 0.92, 0.74, 0.83,
+    0.69, 0.77, 0.61, 0.52, 0.46, 0.38
+  ];
+  const chartBarsG = document.getElementById("chart-bars");
+  const barEls = [];
+  const barBaseY = 538;
+  const barMaxH = 166;
+  const xStart = 24;
+  const xEnd = 684;
+  const stepX = (xEnd - xStart) / (BAR_COUNT - 1);
+
+  const pts = [];
+  for (let i = 0; i < BAR_COUNT; i++) {
+    const cx = xStart + i * stepX;
+    const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    rect.setAttribute("x", (cx - 8).toFixed(1));
+    rect.setAttribute("width", "16");
+    rect.setAttribute("rx", "3");
+    rect.setAttribute("fill", i === 13 || i === 10 ? "#DF702A" : "#3A3C46");
+    chartBarsG.appendChild(rect);
+    barEls.push({ el: rect, x: cx, target: BAR_VALS[i] });
+    pts.push({ x: cx, y: barBaseY - BAR_VALS[i] * barMaxH * 0.92 });
+  }
+
+  // Smooth monotone-ish polyline path for sparkline
+  function buildSparkPath(points, limitFrac) {
+    if (limitFrac <= 0.01) return { line: "", area: "", head: points[0] };
+    const maxIdx = limitFrac * (points.length - 1);
+    const full = Math.floor(maxIdx);
+    const frac = maxIdx - full;
+    const list = points.slice(0, full + 1);
+    if (full < points.length - 1 && frac > 0) {
+      const p0 = points[full];
+      const p1 = points[full + 1];
+      list.push({ x: lerp(p0.x, p1.x, frac), y: lerp(p0.y, p1.y, frac) });
+    }
+    let d = `M ${list[0].x.toFixed(1)} ${list[0].y.toFixed(1)}`;
+    for (let i = 1; i < list.length; i++) {
+      const prev = list[i - 1];
+      const curr = list[i];
+      const mx = (prev.x + curr.x) * 0.5;
+      d += ` C ${mx.toFixed(1)} ${prev.y.toFixed(1)}, ${mx.toFixed(1)} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+    }
+    const head = list[list.length - 1];
+    const area = `${d} L ${head.x.toFixed(1)} ${barBaseY} L ${list[0].x.toFixed(1)} ${barBaseY} Z`;
+    return { line: d, area, head };
+  }
+
+  const connMaskPath = document.getElementById("conn-mask-path");
+  const connLen = connMaskPath.getTotalLength();
+  connMaskPath.style.strokeDasharray = `${connLen}`;
+
+  const ringArc = document.getElementById("ring-arc");
+  const ringCirc = 2 * Math.PI * 96;
+  ringArc.style.strokeDasharray = `${ringCirc}`;
+
+  // ── Cached DOM refs ─────────────────────────────────────────────────
+  const goboLayer = document.getElementById("gobo-layer");
+  const wm01 = document.getElementById("wm-01");
+  const modeChip1 = document.getElementById("mode-chip-1");
+  const hl1 = document.getElementById("hl-1");
+  const hl2 = document.getElementById("hl-2");
+  const highlighterBar = document.getElementById("highlighter-bar");
+  const parchmentSub = document.getElementById("parchment-sub");
+  const specBarFill = document.getElementById("spec-bar-fill");
+  const specMetaRow = document.getElementById("spec-meta-row");
+  const connPath = document.getElementById("conn-path");
+  const connStart = document.getElementById("conn-start");
+  const connEndRing = document.getElementById("conn-end-ring");
+  const connEndDot = document.getElementById("conn-end-dot");
+  const editorialCard = document.getElementById("editorial-card");
+  const discEmblem = document.getElementById("disc-emblem");
+  const cardBadge = document.getElementById("card-badge");
+  const cardSwatches = document.getElementById("card-swatches");
+  const captionPill = document.getElementById("caption-pill");
+  const sceneParchment = document.getElementById("scene-parchment");
+
+  const sceneObsidian = document.getElementById("scene-obsidian");
+  const obsEdge = document.getElementById("obsidian-edge-line");
+  const obsTelemGroup = document.getElementById("obs-telemetry-group");
+  const modeChip2 = document.getElementById("mode-chip-2");
+  const slamTitle = document.getElementById("slam-title");
+  const obsRuleFill = document.getElementById("obs-rule-fill");
+  const tc1 = document.getElementById("tc-1");
+  const tc2 = document.getElementById("tc-2");
+  const tc3 = document.getElementById("tc-3");
+  const valLufs = document.getElementById("val-lufs");
+  const valClips = document.getElementById("val-clips");
+  const telemPanel = document.getElementById("telem-panel");
+  const ringNode = document.getElementById("ring-node");
+  const sparkArea = document.getElementById("spark-area");
+  const sparkLine = document.getElementById("spark-line");
+  const sparkDot = document.getElementById("spark-dot");
+  const captionBare = document.getElementById("caption-bare");
+
+  const obsSignoff = document.getElementById("obs-signoff");
+  const sparkleStar = document.getElementById("sparkle-star");
+  const signoffRing = document.getElementById("signoff-ring");
+  const signoffWordmark = document.getElementById("signoff-wordmark");
+  const signoffRule = document.getElementById("signoff-rule");
+  const signoffTagline = document.getElementById("signoff-tagline");
+
+  // ── Pure deterministic renderFrame(t) ───────────────────────────────
+  window.renderFrame = function renderFrame(rawT) {
+    const t = Math.max(0, Math.min(T.duration_s || 8.6, rawT));
+
+    // Subtle film grain refreshed deterministically at 12 Hz
+    renderGrain(Math.floor(t * 12));
+
+    // ── BEAT 1: PARCHMENT (0.0s -> ~4.45s) ──────────────────────────
+    const goboDrift = lerp(0, 48, t / 4.5);
+    goboLayer.style.transform = `translate3d(${goboDrift.toFixed(1)}px, ${(goboDrift * 0.35).toFixed(1)}px, 0) rotate(-23deg)`;
+    wm01.style.transform = `translate3d(${lerp(-18, 12, easeOut(seg(t, 0, 4.2))).toFixed(1)}px, 0, 0)`;
+
+    const pChip = easeOut(seg(t, 0.08, 0.56));
+    modeChip1.style.opacity = pChip.toFixed(3);
+    modeChip1.style.transform = `translateY(${lerp(18, 0, pChip).toFixed(1)}px)`;
+
+    const pHl1 = easeOut(seg(t, 0.22, 0.80));
+    hl1.style.opacity = pHl1.toFixed(3);
+    hl1.style.transform = `translateY(${lerp(32, 0, pHl1).toFixed(1)}px)`;
+
+    const pHl2 = easeOut(seg(t, 0.58, 1.15));
+    hl2.style.opacity = pHl2.toFixed(3);
+    hl2.style.transform = `translateY(${lerp(28, 0, pHl2).toFixed(1)}px)`;
+
+    // Signature #DF702A highlighter marker wipe L->R behind dark ink
+    const pWipe = easeSnap(seg(t, 1.38, 1.98));
+    highlighterBar.style.transform = `scaleX(${pWipe.toFixed(4)}) rotate(-0.35deg)`;
+
+    const pSub = easeOut(seg(t, 1.05, 1.65));
+    parchmentSub.style.opacity = pSub.toFixed(3);
+    parchmentSub.style.transform = `translateY(${lerp(18, 0, pSub).toFixed(1)}px)`;
+
+    specBarFill.style.transform = `scaleX(${easeOut(seg(t, 1.25, 2.35)).toFixed(4)})`;
+    const pMeta = easeOut(seg(t, 1.55, 2.25));
+    specMetaRow.style.opacity = pMeta.toFixed(3);
+
+    // Floating editorial card arrival + gentle tilt settle + continuous micro-drift
+    const pCard = easeOut(seg(t, 0.42, 1.24));
+    const cardTilt = lerp(-4.2, -1.0, pCard) + Math.sin(t * 1.1) * 0.28;
+    const cardY = lerp(56, 0, pCard) + Math.cos(t * 0.95) * 4.5;
+    editorialCard.style.opacity = pCard.toFixed(3);
+    editorialCard.style.transform = `translate3d(0, ${cardY.toFixed(1)}px, 0) rotate(${cardTilt.toFixed(2)}deg) scale(${lerp(0.95, 1.0, pCard).toFixed(4)})`;
+
+    // Rotate subtle reticle emblem inside Signal Disc
+    discEmblem.setAttribute("transform", `rotate(${(t * 11).toFixed(2)})`);
+    const pBadge = easeOut(seg(t, 2.15, 2.65));
+    cardBadge.setAttribute("opacity", pBadge.toFixed(3));
+    cardBadge.setAttribute("transform", `translate(470 ${(250 + lerp(16, 0, pBadge)).toFixed(1)})`);
+
+    const pSw = easeOut(seg(t, 2.40, 2.95));
+    cardSwatches.style.opacity = pSw.toFixed(3);
+    cardSwatches.style.transform = `translateY(${lerp(14, 0, pSw).toFixed(1)}px)`;
+
+    // Dashed orthogonal connector path draw (1.66s -> 2.22s)
+    const pConn = easeSnap(seg(t, 1.66, 2.22));
+    connMaskPath.style.strokeDashoffset = `${(connLen * (1 - pConn)).toFixed(1)}`;
+    connPath.setAttribute("opacity", pConn > 0.01 ? "0.90" : "0");
+    connStart.setAttribute("opacity", easeOut(seg(t, 1.56, 1.78)).toFixed(3));
+    const pEnd = easeOut(seg(t, 2.10, 2.40));
+    connEndRing.setAttribute("opacity", pEnd.toFixed(3));
+    connEndDot.setAttribute("opacity", pEnd.toFixed(3));
+
+    // Parchment subtle exit pull as Obsidian wipes in
+    const pTrans = easeOut(seg(t, CUT - 0.14, CUT + 0.28));
+    sceneParchment.style.transform = `scale(${lerp(1.0, 0.968, pTrans).toFixed(4)}) translateX(${lerp(0, -48, pTrans).toFixed(1)}px)`;
+
+    // Beat 1 matte-black caption pill (strictly 1-3 words per beat)
+    let capText = "every great";
+    let capStart = 0.24;
+    if (t >= 2.92) { capText = "vector type"; capStart = 2.92; }
+    else if (t >= 2.16) { capText = "tactile grid"; capStart = 2.16; }
+    else if (t >= 1.24) { capText = "starts on paper"; capStart = 1.24; }
+    else if (t >= 0.72) { capText = "explainer"; capStart = 0.72; }
+    captionPill.textContent = capText;
+    const pCapIn = easeOut(seg(t, capStart, capStart + 0.18));
+    const pCapOut = 1 - seg(t, CUT - 0.16, CUT);
+    captionPill.style.opacity = (pCapIn * pCapOut).toFixed(3);
+    captionPill.style.transform = `translateY(${lerp(8, 0, pCapIn).toFixed(1)}px)`;
+
+    // ── POLARITY TRANSITION CURTAIN (4.06s -> 4.48s) ───────────────
+    const wipeLeftPct = (1 - pTrans) * 100;
+    sceneObsidian.style.clipPath = `inset(0 0 0 ${wipeLeftPct.toFixed(3)}%)`;
+    const edgeX = (wipeLeftPct / 100) * 1920;
+    obsEdge.style.left = `${edgeX.toFixed(1)}px`;
+    obsEdge.style.opacity = (pTrans > 0.01 && pTrans < 0.985) ? "1" : "0";
+
+    // ── BEAT 2: OBSIDIAN TELEMETRY (4.20s -> 6.85s) ─────────────────
+    const pExit2A = easeOut(seg(t, 6.58, 6.96));
+    obsTelemGroup.style.opacity = (1 - pExit2A).toFixed(3);
+    obsTelemGroup.style.transform = `translateY(${lerp(0, -24, pExit2A).toFixed(1)}px) scale(${lerp(1.0, 0.972, pExit2A).toFixed(4)})`;
+
+    const pChip2 = easeOut(seg(t, CUT + 0.08, CUT + 0.42));
+    modeChip2.style.opacity = pChip2.toFixed(3);
+
+    const pSlam = easeOut(seg(t, CUT + 0.06, CUT + 0.46));
+    slamTitle.style.opacity = pSlam.toFixed(3);
+    slamTitle.style.transform = `translateY(${lerp(42, 0, pSlam).toFixed(1)}px) scale(${lerp(1.08, 1.0, pSlam).toFixed(4)})`;
+    obsRuleFill.style.transform = `scaleX(${easeSnap(seg(t, CUT + 0.25, CUT + 0.85)).toFixed(4)})`;
+
+    // Staggered telemetry cards + live counters
+    [
+      [tc1, 0.34],
+      [tc2, 0.62],
+      [tc3, 0.90],
+    ].forEach(([el, off]) => {
+      const p = easeOut(seg(t, CUT + off, CUT + off + 0.42));
+      el.style.opacity = p.toFixed(3);
+      el.style.transform = `translateX(${lerp(-28, 0, p).toFixed(1)}px)`;
+    });
+
+    const pLufs = easeOut(seg(t, CUT + 0.28, CUT + 1.02));
+    valLufs.textContent = lerp(-24.0, -14.0, pLufs).toFixed(1);
+    const pClips = easeOut(seg(t, CUT + 0.48, CUT + 1.08));
+    valClips.textContent = String(Math.round(lerp(0, 30, pClips))).padStart(2, "0");
+
+    // Right panel arrival
+    const pPanel = easeOut(seg(t, CUT + 0.14, CUT + 0.64));
+    telemPanel.style.opacity = pPanel.toFixed(3);
+    telemPanel.style.transform = `translateY(${lerp(36, 0, pPanel).toFixed(1)}px) scale(${lerp(0.96, 1.0, pPanel).toFixed(4)})`;
+
+    // Glowing node ring progress sweep
+    const pRing = easeOut(seg(t, CUT + 0.26, CUT + 1.85));
+    const arcFrac = lerp(0.0, 0.84, pRing);
+    ringArc.style.strokeDashoffset = `${(ringCirc * (1 - arcFrac)).toFixed(2)}`;
+    const nodeAng = -Math.PI / 2 + arcFrac * Math.PI * 2;
+    ringNode.setAttribute("cx", (Math.cos(nodeAng) * 96).toFixed(2));
+    ringNode.setAttribute("cy", (Math.sin(nodeAng) * 96).toFixed(2));
+    ringNode.setAttribute("opacity", pRing > 0.02 ? "1" : "0");
+
+    // Animated bar chart + #DF702A sparkline
+    for (let i = 0; i < barEls.length; i++) {
+      const b = barEls[i];
+      const delay = 0.28 + (i / barEls.length) * 0.92;
+      const pb = easeOut(seg(t, CUT + delay, CUT + delay + 0.45));
+      const pulse = 1.0 + Math.sin(t * 4.5 + i * 0.65) * 0.045;
+      const h = Math.max(2, b.target * barMaxH * pb * pulse);
+      b.el.setAttribute("y", (barBaseY - h).toFixed(1));
+      b.el.setAttribute("height", h.toFixed(1));
+    }
+
+    const pSpark = easeOut(seg(t, CUT + 0.42, CUT + 2.02));
+    const sp = buildSparkPath(pts, pSpark);
+    sparkLine.setAttribute("d", sp.line);
+    sparkArea.setAttribute("d", sp.area);
+    if (pSpark > 0.03) {
+      sparkDot.setAttribute("cx", sp.head.x.toFixed(1));
+      sparkDot.setAttribute("cy", sp.head.y.toFixed(1));
+      sparkDot.setAttribute("opacity", "1");
+    } else {
+      sparkDot.setAttribute("opacity", "0");
+    }
+
+    // Dispatch bare floating caption (no box)
+    let bareTxt = "one signal accent";
+    let bareStart = CUT + 0.06;
+    if (t >= 5.75) { bareTxt = "locked to −14"; bareStart = 5.75; }
+    else if (t >= 5.02) { bareTxt = "obsidian contrast"; bareStart = 5.02; }
+    captionBare.textContent = bareTxt;
+    const pBare = easeOut(seg(t, bareStart, bareStart + 0.16));
+    captionBare.style.opacity = (pBare * (1 - pExit2A)).toFixed(3);
+    captionBare.style.transform = `translateY(${lerp(8, 0, pBare).toFixed(1)}px)`;
+
+    // ── PHASE 2B: MINIMAL BRAND SIGN-OFF (6.72s -> 8.60s) ───────────
+    const pSign = easeOut(seg(t, 6.72, 7.18));
+    obsSignoff.style.opacity = pSign.toFixed(3);
+    const spPop = easeOut(seg(t, 6.80, 7.28));
+    sparkleStar.setAttribute("transform",
+      `translate(74 74) rotate(${lerp(-24, 0, spPop).toFixed(2)}) scale(${lerp(0.32, 1.0 + Math.sin(seg(t, 7.28, 8.60) * Math.PI) * 0.04, spPop).toFixed(4)}) translate(-74 -74)`
+    );
+    signoffRing.setAttribute("transform", `rotate(${((t - 6.72) * 18).toFixed(2)} 74 74)`);
+    signoffWordmark.style.transform = `translateY(${lerp(24, 0, easeOut(seg(t, 6.88, 7.36))).toFixed(1)}px)`;
+    signoffRule.style.transform = `scaleX(${easeSnap(seg(t, 7.08, 7.56)).toFixed(4)})`;
+    signoffTagline.style.opacity = easeOut(seg(t, 7.20, 7.62)).toFixed(3);
+  };
+
+  // Expose synchronous ready helper for Playwright
+  window.__verifyFonts = async () => {
+    await document.fonts.ready;
+    const loaded = [];
+    for (const f of document.fonts) {
+      if (f.status === "loaded") loaded.push(`${f.family}:${f.weight}:${f.style}`);
+    }
+    return [...new Set(loaded)];
+  };
+
+  // Render initial frame at t=0 for interactive preview
+  window.renderFrame(0);
+})();
+</script>
+</body>
+</html>

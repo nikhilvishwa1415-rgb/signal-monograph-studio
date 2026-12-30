@@ -1,0 +1,26 @@
+# Local secrets & API keys (never commit!)
+.env
+.env.*
+!.env.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Regenerable heavy media & audio caches
+audio/bgm/*.wav
+audio/sfx/*.wav
+media/raw/
+media/prepped/
+media/generated/
+media/manifests/
+media/CREDITS.json
+
+# OS / editor / temp files
+.DS_Store
+*.tmp
+*.tmp.*
+*.part
+qa_frame_*.png
