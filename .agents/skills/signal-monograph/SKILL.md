@@ -1,90 +1,60 @@
 ---
 name: signal-monograph
-description: Default house video style ("Signal Monograph" v2.0.0) synthesized from 30 unique reference clips across 12 creators. Use whenever creating, directing, scripting, animating, editing, or rendering any video, reel, Short, TikTok, explainer, documentary, case study, product launch, promo, or motion-graphics sequence (16:9, 9:16, 4:3, or 2:1) — unless the user explicitly requests a different named style such as nik-decode-doc or a specific Lemo-Opuscar style. Enforces hybrid real free-internet stock video/images + Nano Banana (generate_image) zero-text stills animated as B-roll, mandatory sub-mode-matched BGM + layered Foley/SFX mastered to -14.0 LUFS / <= -1.0 dBTP / 48 kHz, crazy high-energy layered motion graphics (fresh beat every 1.2-2.5 s), dual-polarity tactile parchment (#E7DECF) and matte obsidian (#1E1F24/#08080C) surfaces, single-accent discipline (#DF702A flagship signal amber), WCAG-safe dark-ink-on-accent highlight bars, vector-only typography using installed Google Fonts, and 4 sub-modes (parchment, dispatch, dossier, diorama).
+description: Default house video style (v3.0.0 — Creator Edit Grammar) built directly from 7 target creators with saasflash as PRIMARY (70%), plus metromedia.house, itswylvo, earn.edits, usvchq, dopemotionzone, and orgn.media. Powered by Remotion 4.0 + spring/interpolate + motion blur + real free stock video/photos + zero-text Nano Banana 35mm plates + ducked BGM & layered Foley mastered to -14.0 LUFS / <= -1.0 dBTP / 48 kHz. Explicitly EXCLUDES nik-decode-doc, lemo-opuscar halftone-dossier, Visual Investigation, Constructivist Montage, corkboard strings, and HUD corner chrome.
 ---
 
-# Signal Monograph v2 (`signal-monograph`)
+# Signal Monograph v3 — Creator Edit Grammar (`saasflash` PRIMARY)
 
-**Signal Monograph v2.0.0** is the default house video style for this workspace — a **hybrid real-stock + Nano Banana + layered BGM/SFX + high-energy motion-graphics** editorial & investigative documentary grammar distilled from **30 unique reference videos** (31 files, 1 SHA-256 duplicate, 28.13 min, 12 creators).
+This skill replaces the v1/v2 `lemo-opuscar` `halftone-dossier` / `Visual Investigation` framing with the **exact visual grammar** inspected directly from the user's 7 target reference creators (**21 unique clips**):
 
-> **Override rule:** Apply `signal-monograph` by default to every video request. If the user **explicitly** asks for another style (e.g., `nik-decode-doc`, `halftone-dossier`, `swiss-motion`, or a custom palette/brand), honor the user's explicit override.
+- **PRIMARY (70%): `saasflash`** (`10` clips — `16:9` & `9:16`)
+- **SECONDARY (30%):** `metromedia.house` (`3`), `earn.edits` (`3`), `itswylvo` (`2`), `usvchq` (`1`), `dopemotionzone` (`1`), `orgn.media` (`1`)
 
-## The Four Mandatory v2 Pillars
+> **Hard Reset Rule:** **DO NOT** use `nik-decode-doc`, `lemo-opuscar` `halftone-dossier`, "Visual Investigation", "Constructivist Montage", red-string corkboards, persistent HUD timestamps (`01:32.2 / 01:44.4`), orange corner pills, boxed top-right tag rows, or corporate dashboard slide templates unless the user **explicitly** asks for them.
 
-1. **Real Stock Videos & Images (Free Open Internet First):** Pull free, watermark-free, royalty-free / CC / public-domain stock clips & photos from Wikimedia Commons, Internet Archive, NASA Image & Video Library, and open CC0 sources (plus Pexels/Pixabay/Unsplash when API keys exist) using `scripts/fetch_stock.py` — graded/cutout/halftone/Polaroid/news-receipt treated and composited cleanly with vector overlays.
-2. **Nano Banana (`generate_image`) On Demand:** Whenever a specific photo or video beat isn't available from free stock or needs bespoke art direction, generate crisp, **ZERO-BAKED-TEXT** stills with Nano Banana (`generate_image`) and animate them into cinematic B-roll (Ken Burns push/pull, 2.5D parallax, whip-pan, Z-depth blur rack, strobe plate via `fetch_stock.py animate-still` or CSS/Three.js transforms).
-3. **Mandatory BGM + Layered Foley/SFX:** Every video carries a textured sub-mode-matched BGM bed (`/home/antigravity/.local/share/signal-monograph/audio/bgm/` or user/licensed track, sidechain-ducked `-18` to `-22 dB` under VO) plus synced Foley/SFX (`/home/antigravity/.local/share/signal-monograph/audio/sfx/`) on every visual cut, marker wipe, stamp slam, zoom/whoosh, shutter strobe, riser, and reveal — mastered via 2-pass `loudnorm` to **`-14.0 LUFS` / `<= -1.0 dBTP` / `48 kHz` stereo AAC**.
-4. **High-Energy Motion Graphics Bar (No Static Slides!):** Ship layered dynamic choreography — never flat static vector slides. Combine continuous camera pushes/whip-pans, Z-depth Gaussian blur racks, kinetic typography (word-by-word slams, highlighter wipes, masked reveals), center-lock graphic match cuts, wave-based `0.25–0.45 s` archival strobe bursts (`dispatch`), stamp slams with camera shake, halftone dot wipes, CRT/glitch slices, motion-tracked callout boxes & dashed connector nodes, and 3D/isometric parallax layers (`diorama`). Keep negative space disciplined (`parchment`) while delivering a **fresh visual beat every `1.2–2.5 s`**.
+## Exact Visual Signature (Directly from Reference Contact Sheets)
 
-## Quick-Start Production Workflow
+### 1. `saasflash` Clean Warm Cream Canvas (Signature Explainer Mode)
+- Background: warm soft cream **`#EFE9DB` / `#F6F0E6`**, subtle diagonal gobo window-blind shadow where tasteful, faint grain (`3–4%`). **75–90% pure breathing room — ZERO grid clutter unless a specific chart needs it!**
+- **ONE focal story object per beat** (never cram 10+ tiny cards into one frame):
+  - **Solid `#DF702A` orange circle disc** behind desaturated B&W subject cutout (clean silhouette/portrait!).
+  - **Floating glossy circular badges / logos / founder portraits** linked by thin **dashed curved/orthogonal SVG paths** (`Elon tried / to / merge` layout; `That's the / real / problem` tree fanning into 1 hub circle!).
+  - **Staggered lowercase / sentence-case `Inter` headline words** (`#1B1A1D` dark ink) with **1–2 key words in `#DF702A`** (large bold `≥36px`!).
+  - **Tilted macro press/article excerpt** over receding monochrome background articles, shallow DOF blur on edges, **hand-drawn imperfect `#DF702A` marker swipe** animating left-to-right *behind* bold dark ink (`5.35:1` AA)!
+  - **Minimal orange coin/bar stack** with thin hairline vertical callout bracket (`$1.5B` vs `$1.65B`).
+  - **Clean `#DF702A` / `#1B1A1D` pie wedge**, **hairline vertical split comparison**, and **ultra-minimal 3-point cream frame** (3 tiny orange squares + floating labels: `Capital`, `Fraud defense`, `Playbook`).
+  - **Minimal closer:** clean 4-point **`#DF702A` sparkle** + lowercase wordmark.
 
-1. **Pick Sub-Mode & Aspect Ratio**
-   - **`parchment`** *(default — explainers, SaaS/tech essays, product & bio stories)*: `9:16` (`1080×1920`) or `16:9` (`1920×1080`), `24–30 fps`, warm cream `#E7DECF` ↔ matte obsidian `#1E1F24`, burnt orange `#DF702A`.
-   - **`dispatch`** *(high-tempo archival docs, science/history/geopolitics)*: `16:9` (`1920×1080`, optional `2:1` / `4:3`), `24–25 fps`, deep obsidian void `#08080C` ↔ museum paper `#EAE6E3`, wave-based `40–70 cpm`.
-   - **`dossier`** *(forensic investigations, timelines, news/finance case studies)*: `9:16` (`1080×1920`) or `16:9`, `30 fps`, noir charcoal `#1F1F1F` + paper `#DAD9D4` + halftone maps + hazard yellow `#EEE22A`.
-   - **`diorama`** *(spatial mega-projects, 3D hardware/factory scale explainers)*: `9:16` or `16:9`, `30 fps`, persistent 3D/isometric world (`0–16 cpm`, `20–56` motion spikes/min) + twilight navy `#0D0C10`/`#191F4A` + blueprint cyan `#077CD0` / gold `#E5AA48`.
-2. **Write 5-Beat Hook-First Script** (`references/audio-and-narrative.md`)
-   - Frame-0 contrarian claim, paradox, cold mystery, or shock stat (zero *"Hey guys"* intro).
-   - Signature pivot at 3–8 s (*"Let me explain."*, *"So why does it matter?"*, *"Follow the dates."*).
-   - 1 concrete mental model / analogy → dated proof/numbers escalation → sharp reframe / loop-ready closer.
-3. **Generate Narration & Word Timestamps First**
-   - Use free neural TTS (`$EXPLAINER_ROOT/core/audio/tts_align.py` with `edge-tts`) or user-supplied voiceover via `/home/antigravity/.local/share/video-tools-venv/bin/python` (e.g., `faster-whisper` for alignment).
-   - Target `93–99%` speech density (`dispatch` dramatic beats may leave intentional `0.5–1.5 s` silence/SFX breaths).
-4. **Source Real Stock + Generate Nano Banana Plates** (`references/media-and-sourcing.md`)
-   - Priority waterfall: **(1)** User/Drive assets → **(2)** Free open-internet stock via `scripts/fetch_stock.py` (Wikimedia Commons, Internet Archive, NASA, CC0; optional Pexels/Pixabay/Unsplash with keys), logging `CREDITS.json` → **(3)** **Nano Banana (`generate_image`)** bespoke **zero-baked-text** stills animated into moving video beats via `fetch_stock.py animate-still` (Ken Burns, pan/dolly, vignette) or 2.5D/3D transforms.
-   - Pre-treat all clips with `fetch_stock.py prep-video` (native `16:9`/`9:16` crop, zero letterbox bars, optional editorial B&W/obsidian/parchment grade).
-5. **Compose High-Energy Hybrid Visuals** (`references/motion-and-pacing.md`)
-   - Build in **Lemo-Opuscar** (`~/lemo-opuscar/`, referencing `~/lemo-my-styles/signal-monograph/`) or **Explainer Video** (`~/.cache/doorlessai/explainer-video/`, `core/runtime/stage.js`) or FFmpeg filtergraphs.
-   - Author deterministic pure functions of time `t` (never `Math.random()` or `Date.now()`). Composite real stock footage, cutouts, Polaroids, receipts, and animated Nano Banana plates with **100% vector HTML/Canvas/SVG text & kinetic motion graphics** — never bake text into AI raster images.
-   - Maintain a fresh visual beat, camera move, blur rack, kinetic slam, or annotation every **`1.2–2.5 s`** (zero static slide stretches `>3.0 s`). Keep `45–65%` breathing room in `parchment` without freezing the canvas.
-6. **Layer Mandatory BGM + Synced Foley/SFX & Master Audio** (`references/audio-and-narrative.md`)
-   - Mix a sub-mode-matched BGM bed from `/home/antigravity/.local/share/signal-monograph/audio/bgm/` (ducked `-18` to `-22 dB` under VO) plus synced SFX/Foley from `/home/antigravity/.local/share/signal-monograph/audio/sfx/` on every cut, wipe, slam, whoosh, strobe, riser, and reveal (reproducible via `scripts/build_audio_assets.py`).
-   - Master with 2-pass FFmpeg `loudnorm` to **`-14.0 LUFS` integrated / `≤ -1.0 dBTP` true peak / `48 kHz` stereo AAC**.
-7. **Pass Mandatory v2 QA Gate** (`references/qa-checklist.md`)
-   - Verify `ffprobe`, post-AAC `ebur128` (`≤ -1.0 dBTP`), real stock/Nano Banana `CREDITS` provenance, zero baked AI text, active BGM + synced SFX cues, high-energy motion cadence (no static slides `>3 s`), and visually inspect extracted keyframe PNGs.
+### 2. `saasflash` / `metromedia.house` / `dopemotionzone` Full-Bleed Cinema Mode (`16:9`)
+- **Full-bleed real footage or archival photography** (NASA launches, NYSE trading floors, headquarters, real founder portraits, moody 35mm Nano Banana scenes) — graded with **deep green-teal/charcoal shadows, warm skin highlights, soft vignette, subtle film grain**.
+- **Typography:** Bare, clean **`Inter` / `Plus Jakarta Sans`** floating across the image with **NO subtitle box, NO corner HUD, NO header bar**:
+  - `saasflash` signature: **wide-spaced lowercase words** across center/lower-center (`takes   all   the   credits`).
+  - `metromedia.house` signature: crisp tight centered white word(s), **3-up/4-up vertical split screens**, **tight overlapped founder head mashup**, **pure `#FFFFFF` single-word flash reset** (`because`).
+  - `dopemotionzone` signature: **rapid `0.3–0.6 s` real footage strobe bursts**, **glowing centered white numerals** (`$1.5B`, `$1.65B`, `$1.2B`).
+  - `orgn.media` signature: **bold centered white bloom keyword** (`forever`, `answer`) over moody CRT/film footage + brief pure-black breath frames.
+  - `usvchq` signature: **pure warm-white vignette card** with **wide-spaced lowercase `Inter` + solid black square cursor `█`** (`it   came   down   █`).
+  - `itswylvo` signature: crisp **broadsheet macro**, **waffle-dot grid comparisons**, bright flash wipe.
+  - `earn.edits` signature: restrained **muted yellow `#EEE22A` highlighter swipe** on real tilted newspaper excerpt (*zero AE promo outros!*).
+- **Pure Matte Black `#040406` Intertitle Cards:** crisp bare centered white sentence (`Let me explain.`, `Then they scattered.`) + optional **glowing `#DF702A` hero word** (`viral.`) over dark out-of-focus macro footage!
 
-## Hard Style Invariants (Never Violate)
+## Primary Production Engine: Remotion `4.0.552`
 
-- **Dual Polarity:** Warm tactile editorial parchment (`#E7DECF` / `#E9E2DA` / `#EAE6E3`) ↔ matte obsidian-slate (`#1E1F24` / `#1E2226` / `#08080C`). Never pure harsh `#FFFFFF` glare without grain/vignette, never neon purple/cyan cyberpunk gradients.
-- **Single-Accent Discipline:** **1 primary chromatic accent per film** (≥90% of accent weight). Default flagship: **`#DF702A`** (Signal Amber). Mode overrides: `#EEE22A` (`dossier`), `#D80808`/`#B22B35` (`dispatch`), `#077CD0`/`#1A6AEA` (`diorama`), `#288122`/`#4F9C49` (finance).
-- **WCAG Contrast Rule (Critical):** `#DF702A` on `#E7DECF` measures **`2.43:1` (FAIL for small text!)**.
-  - On light paper, put **dark `#1B1A1D` ink ON orange highlighter bars** (`5.35:1` AA).
-  - Reserve direct `#DF702A` text on cream strictly for giant bold display words (`≥36px`). On smaller cream labels, use `#B85200` (**`3.71:1`** AA Large on `#E7DECF`) or `#1B1A1D` (**`12.99:1`** AAA on `#E7DECF`).
-  - On dark `#1B1A1D` obsidian, `#DF702A` text passes cleanly (`5.35:1` AA). For muted footer/caption metadata on dark `#1E1F24` surfaces, use **`#8E8C93` (`4.95:1` AA)** — **never `#6B6A72` (`3.08:1` FAIL)**.
-- **Vector-Only Text & Zero Baked AI Text:** Never ship rasterized/AI-baked text (including inside Nano Banana plates) or typos (like source artifacts `"cutomers"`, `"1 years"`, `"Sony Maciva"`).
-- **Real Media Provenance:** Never use watermarked stock previews or bypass bot checks/CAPTCHAs. Record source URL, license, author, and SHA-256 in `CREDITS.json` (and label Nano Banana plates clearly as generated visuals).
-- **Three Mode-Matched Caption Styles (1–3 words per beat max):**
-  - `9:16` (`parchment`/`dossier`): solid matte-black pill `#1B1A1D`, `#FCFCFB` text, `radius: 3px`, `padding: 2px 7px`, lower safe zone `y = 80–85%` (above platform UI).
-  - `16:9` (`dispatch`): bare center-locked floating white/ink sans (`#ECEEF3`/`#0D090A`), zero box, tight tracking `-0.03em` to `-0.05em`.
-  - `diorama`: active keyword wrapped in `#3556A3` thin stroke bounding box with 4 hollow white corner anchor nodes.
-- **Audio Ceiling & Density:** **`-14.0 LUFS`**, **`≤ -1.0 dBTP`**, **`48 kHz`**, mandatory ducked BGM + layered Foley/SFX, zero dead air `>0.6 s` unless dramatically scripted.
-- **High-Energy Motion Floor:** Fresh visual beat every **`1.2–2.5 s`**; zero static vector-only slide stretches `>3.0 s`.
-- **No Source Artifacts:** Never imitate laptop bezels/dark room framing (`vadimvisuals`), AE template marketplace outros (`earn.edits`), baked 4:3 letterbox bars (`mosycreate`), or clipped true peaks (`> 0.0 dBTP`).
+Build compositions inside **`/home/antigravity/remotion-studio/`** using:
+- **Deterministic Remotion primitives:** `useCurrentFrame()`, `spring()`, `interpolate()`, `<Sequence>`, `<AbsoluteFill>`, `<OffthreadVideo>` / `<Img>` with `staticFile()`, `@remotion/motion-blur`, `@remotion/transitions`, `@remotion/paths`.
+- **Installed Remotion Agent Skills:** `remotion-best-practices`, `cinematic-camera`, `motion-graphics`, `article-highlights`, `terminal-inserts`, `remotion-captions`, `remotion-render`.
+- **Zero CSS keyframe animations!** Every move, spring settle, blur rack, marker wipe, SVG stroke-draw, camera pan, and cross-cut is frame-exact.
+- **Audio & Media:** Reuse `scripts/fetch_stock.py` (Wikimedia, NASA, Internet Archive + **`FedFlix`** + optional Pixabay/Pexels/Unsplash keys) + `generate_image` (zero baked text, 35mm documentary feel!) + `scripts/build_audio_assets.py` (`/home/antigravity/.local/share/signal-monograph/audio/{bgm,sfx}/`, `-20 dB` ducked under VO, silence drops before big reveals, 2-pass `loudnorm` **`-14.0 LUFS` / `≤ -1.0 dBTP` / `48 kHz`**).
 
-## Installed Tooling & Paths
+## Hard Bans & Invariants
 
-| Component | Exact Path |
-|---|---|
-| FFmpeg / FFprobe (8.1.4 static) | `/usr/local/bin/ffmpeg`, `/usr/local/bin/ffprobe` |
-| Python Analysis/Audio/TTS venv | `/home/antigravity/.local/share/video-tools-venv/bin/python` |
-| Installed Google Fonts (10 families, 17 TTFs) | `/home/antigravity/.local/share/fonts/signal-monograph/` |
-| Free Stock & Still-Animation Script | `/home/antigravity/.agents/skills/signal-monograph/scripts/fetch_stock.py` |
-| Stock / Media Cache | `/home/antigravity/.local/share/signal-monograph/media/` |
-| Audio Pack Builder / Mix Helper | `/home/antigravity/.agents/skills/signal-monograph/scripts/build_audio_assets.py` |
-| Reusable BGM & SFX Pack (`48 kHz` stereo WAV) | `/home/antigravity/.local/share/signal-monograph/audio/{bgm,sfx}/` |
-| Lemo-Opuscar Engine | `/home/antigravity/lemo-opuscar/` (`core` installed) |
-| Lemo-Opuscar Custom Style Registry | `/home/antigravity/lemo-my-styles/signal-monograph/` |
-| Explainer-Video Engine | `/home/antigravity/.cache/doorlessai/explainer-video/` |
-| Workspace Skill (this package) | `/home/antigravity/.agents/skills/signal-monograph/` |
-| Always-on Workspace Rule | `/home/antigravity/AGENTS.md` |
+- **NO** persistent HUD timestamps, corner dot trackers, top-right pill tags, red-string corkboards, or corporate slide boxes.
+- **NO** `nik-decode-doc` / `halftone-dossier` / Visual Investigation / Constructivist Montage style.
+- **NO** small `#DF702A` text on cream (`2.43:1` fail) — put **`#1B1A1D` ink ON `#DF702A` highlight markers** (`5.35:1` AA), or use `#DF702A` only on large bold display words (`≥36 px`) or dark `#08080A` backgrounds (`5.35:1` AA).
+- **NO** baked AI text, watermarks, laptop bezels, AE promo outros, baked black letterbox bars, or audio peaks `> -1.0 dBTP`.
+- **Mandatory QA Gate:** `ffprobe` (`1920×1080` or `1080×1920`, `yuv420p`, `SAR 1:1`, `48 kHz` AAC), post-AAC `ebur128` (`I: -14.0 ± 0.5 LUFS`, `Peak ≤ -1.0 dBTP`), `freezedetect`, visual inspection of extracted keyframes confirming **pure `saasflash`-primary cinema cleanliness**, zero cropped faces, zero typos, zero HUD clutter!
 
-## Reference Documentation
-
-Read only the reference needed for the current step:
-- [`references/style-dna.md`](references/style-dna.md) — Empirical synthesis of all 30 unique clips, 4 sub-modes, hybrid v2 textures/media treatments, and explicit source-artifact exclusions.
-- [`references/media-and-sourcing.md`](references/media-and-sourcing.md) — Free open-internet stock waterfall (`fetch_stock.py`), Nano Banana (`generate_image`) zero-text prompt & animation workflow, compositing & licensing rules.
-- [`references/color-and-type.md`](references/color-and-type.md) — Full hex token tables, WCAG 2.1 contrast matrix, installed Google Font stack & roles, caption specs.
-- [`references/motion-and-pacing.md`](references/motion-and-pacing.md) — High-energy choreography, pacing regimes per sub-mode, easing curves, transitions, layout & safe-zone blueprints.
-- [`references/audio-and-narrative.md`](references/audio-and-narrative.md) — 5-beat script arc, pivot phrases, mandatory BGM + Foley/SFX cue mapping, `build_audio_assets.py`, 2-pass FFmpeg `loudnorm` recipe.
-- [`references/qa-checklist.md`](references/qa-checklist.md) — Mandatory v2 pre-delivery checks (`ffprobe`, `ebur128`, provenance `CREDITS`, BGM/SFX presence, motion cadence, PNG keyframes).
-- [`references/corpus-index.md`](references/corpus-index.md) — Full index of all 30 unique clips + 1 SHA-256 duplicate, creator clusters, and signature motifs.
+## References
+- [`references/media-and-sourcing.md`](references/media-and-sourcing.md) — Free open-web stock (`fetch_stock.py` incl. `FedFlix` / `destockd.com`), Nano Banana zero-text rules.
+- [`references/audio-and-narrative.md`](references/audio-and-narrative.md) — 5-beat hook arc, 23-asset BGM/SFX pack, ducking, 2-pass `loudnorm`.
+- [`references/color-and-type.md`](references/color-and-type.md) — Hex tokens, WCAG matrix, Google Font roles.
+- [`references/corpus-index.md`](references/corpus-index.md) — Original reference clip index.

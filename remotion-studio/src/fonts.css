@@ -1,0 +1,12 @@
+/* Local TTF webfonts served from public/fonts/ via staticFile — loaded in PayPalMafia.tsx */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #040406;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
